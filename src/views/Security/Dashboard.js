@@ -78,26 +78,14 @@ const Dashboard = () => {
           </Sidebar.Item>
           <Sidebar.Collapse icon={HiShoppingBag} label="Reports">
             <Sidebar.Item href="/RouteRevenueReport">Route Revenue Report</Sidebar.Item>
-            <Sidebar.Item href="#">Merchant Report</Sidebar.Item>
+            <Sidebar.Item href="/MerchantReportRevenue">Merchant Report</Sidebar.Item>
             <Sidebar.Item href="#">Bus Revenue Report</Sidebar.Item>
             <Sidebar.Item href="/ConsumptionReport">Consumption Report</Sidebar.Item>
           </Sidebar.Collapse>
-          <Sidebar.Collapse icon={HiInbox} label="Route Management">
+          {/*<Sidebar.Collapse icon={HiInbox} label="Route Management">
             <Sidebar.Item href="#" icon={HiInbox}>Create Route</Sidebar.Item>
             <Sidebar.Item href="#" icon={HiInbox}>List Route</Sidebar.Item>
-          </Sidebar.Collapse>  
-          <Sidebar.Item href="#" icon={HiUser}>
-            Users
-          </Sidebar.Item>
-          <Sidebar.Item href="#" icon={HiShoppingBag}>
-            About Us
-          </Sidebar.Item>
-          <Sidebar.Item href="/login" icon={HiArrowSmRight}>
-            Sign In
-          </Sidebar.Item>
-          <Sidebar.Item href="Register" icon={HiTable}>
-            Sign Up
-          </Sidebar.Item>
+          </Sidebar.Collapse>*/}
         </Sidebar.ItemGroup>
       </Sidebar.Items>
     </Sidebar>
