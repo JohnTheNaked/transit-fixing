@@ -9,6 +9,8 @@ import RouteManagementPage from './views/RouteManagement/RouteManagementPage';
 import Dashboard from './views/Security/Dashboard';
 import RouteRevenueReport from './components/Report/RouteRevenueReport';
 import ConsumptionReport from './components/Report/ConsumptionReport';
+import MerchantRevenueReport from './components/Report/MerchantRevenueReport';
+import BusRevenueReport from './components/Report/BusRevenueReport';
 
 
 function App() {
@@ -20,6 +22,8 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/RouteRevenueReport" element={<RouteRevenueReport/>} />
       <Route path="/ConsumptionReport" element={<ConsumptionReport/>} />
+      <Route path="/MerchantRevenueReport" element={<MerchantRevenueReport/>} />
+      <Route path="/BusRevenueReport" element={<BusRevenueReport/>} />
       {/* Add other routes as needed */}
     </Routes>
   );

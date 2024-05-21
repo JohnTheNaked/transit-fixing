@@ -2,9 +2,18 @@
 
 import React, { useState } from 'react';
 import AuthenticationService from '../../services/AuthenticationService';
-import '../../styles/Pages.css';
+import '../../styles/Report.css';
 
-import logoImage from '../../img/logo.png';
+import logoImage2 from '../../img/tns.png';
+
+// Import CSS files
+import '../../vendor/bootstrap/css/bootstrap.min.css';
+import '../../vendor/bootstrap-icons/bootstrap-icons.css';
+import '../../vendor/boxicons/css/boxicons.min.css';
+import '../../vendor/quill/quill.snow.css';
+import '../../vendor/quill/quill.bubble.css';
+import '../../vendor/remixicon/remixicon.css';
+import '../../vendor/simple-datatables/style.css';
 
 const RegistrationPage = () => {
   const [username, setUsername] = useState('');
@@ -32,48 +41,64 @@ const RegistrationPage = () => {
   };
 
   return (
-    <div className="login-container">
-      <div className="logo-container">
-        <img src={logoImage} alt="Logo" className="logo" />
-      </div>
-      <div className="form-container">
-        <h2>Registration</h2>
-        <form onSubmit={handleRegistration} className="login-form">
-          <div className="form-group">
-            <label htmlFor="username">Username:</label>
-            <input
-              type="text"
-              id="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-            />
+    <div className="container">
+      <section className="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
+              <div className="d-flex justify-content-center py-4">
+                <a href="index.html" className="logo d-flex align-items-center w-auto">
+                <img src={logoImage2} alt="tns" style= {{ width: '60px' ,height: '120px'}}/>
+                </a>
+              </div>
+              <div className="card mb-3">
+                <div className="card-body">
+                  <div className="pt-4 pb-2">
+                    <h5 className="card-title text-center pb-0 fs-4">Create an Account</h5>
+                    <p className="text-center small">Enter your personal details to create an account</p>
+                  </div>
+                  <form onSubmit={handleRegistration} className="row g-3 needs-validation" noValidate>
+                    <div className="col-12">
+                      <label htmlFor="yourName" className="form-label">Your Name</label>
+                      <input type="text" name="name" className="form-control" id="yourName" required />
+                      <div className="invalid-feedback">Please enter your name!</div>
+                    </div>
+                    <div className="col-12">
+                      <label htmlFor="yourEmail" className="form-label">Your Email</label>
+                      <input type="email" name="email" className="form-control" id="yourEmail" required />
+                      <div className="invalid-feedback">Please enter a valid Email address!</div>
+                    </div>
+                    <div className="col-12">
+                      <label htmlFor="yourUsername" className="form-label">Username</label>
+                      <div className="input-group has-validation">
+                        <span className="input-group-text" id="inputGroupPrepend">@</span>
+                        <input type="text" name="username" className="form-control" id="yourUsername" required />
+                        <div className="invalid-feedback">Please choose a username.</div>
+                      </div>
+                    </div>
+                    <div className="col-12">
+                      <label htmlFor="yourPassword" className="form-label">Password</label>
+                      <input type="password" name="password" className="form-control" id="yourPassword" required />
+                      <div className="invalid-feedback">Please enter your password!</div>
+                    </div>
+                    <div className="col-12">
+                      <label htmlFor="confirmPassword" className="form-label">Confirm Password</label>
+                      <input type="password" name="confirmPassword" className="form-control" id="confirmPassword" required />
+                      <div className="invalid-feedback">Please confirm your password!</div>
+                    </div>
+                    <div className="col-12">
+                      <button className="btn btn-primary w-100" type="submit">Create Account</button>
+                    </div>
+                    <div className="col-12">
+                      <p className="small mb-0">Already have an account? <a href="loginPage">Log in</a></p>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="form-group">
-            <label htmlFor="password">Password:</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-          <label htmlFor="confirmPassword">Confirm Password:</label>
-          <input
-            type="password"
-            id="confirmPassword"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-          />
         </div>
-        <br/>
-          {error && <div className="error-message">{error}</div>}
-          <button type="submit" className="login-button">Register</button>
-        </form>
-      </div>
+      </section>
     </div>
   );
 };
