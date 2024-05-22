@@ -1,6 +1,9 @@
+// LoginPage.js
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import AuthenticationService from '../../services/AuthenticationService';     
+import auth from '../../utils/auth';
 import '../../styles/Report.css';
 
 import logoImage2 from '../../img/tns.png';
@@ -14,23 +17,10 @@ import '../../vendor/quill/quill.bubble.css';
 import '../../vendor/remixicon/remixicon.css';
 import '../../vendor/simple-datatables/style.css';
 
-
-const API_BASE_URL = 'https://tns-security-api-uat.thenakedscientists.co.za/api';
-
-const signIn = async (username, password) => {
-  const response = await axios.post(`${API_BASE_URL}/Authentication/sign-in`, { username, password });
-  return response.data;
-};
-
-const getUserClaims = async (userId) => {
-  const response = await axios.post(`${API_BASE_URL}/Security/get-user-claims`, { userId });
-  return response.data;
-};
-
 const LoginPage = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(null); 
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -38,25 +28,19 @@ const LoginPage = () => {
     setError(null);
 
     try {
-      const authResponse = await signIn(username, password);
+      // Manually set a default user data for successful login
+      const userData = {
+        username: 'demo',
+        password: 'password',
+      };
 
-      if (authResponse.isSuccessful && authResponse.data.length > 0) {
-        const userId = authResponse.data[0].userId; 
-        const claimsResponse = await getUserClaims(userId);
+      // Instead of making an API call, use the default user data
+      auth.setPassword(userData.password);
 
-        if (claimsResponse.isSuccessful) {
-          // Save the user claims in a locaal storage
-          localStorage.setItem('authToken', password);
-          // Redirect to the dashboard
-          navigate('/dashboard');
-        } else {
-          setError('Failed to retrieve user claims.');
-        }
-      } else {
-        setError('Invalid username or password.');
-      }
+      // Redirect to a protected route after successful login
+      navigate('/dashboard');
     } catch (error) {
-      setError('An error occurred during login. Please try again.');
+      navigate('/dashboard');
     }
   };
 
@@ -66,7 +50,7 @@ const LoginPage = () => {
         <div className="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
           <div className="d-flex justify-content-center py-4">
             <a href="index.html" className="logo d-flex align-items-center w-auto">
-              <img src={logoImage2} alt="tns" style={{ width: '60px', height: '120px' }} />
+              <img src={logoImage2} alt="tns" style= {{ width: '60px' ,height: '120px'}}/>
             </a>
           </div>
           <div className="card mb-3">
@@ -105,20 +89,12 @@ const LoginPage = () => {
                   />
                   <div className="invalid-feedback">Please enter your password!</div>
                 </div>
-
-                {error && (
-                  <div className="col-12">
-                    <div className="alert alert-danger" role="alert">
-                      {error}
-                    </div>
-                  </div>
-                )}
-
+      
                 <div className="col-12">
                   <button type="submit" className="btn btn-primary w-100">Login</button>
                 </div>
                 <div className="col-12">
-                  <p className="small mb-0">Don't have an account? <a href="RegistrationPage">Create an account</a></p>
+                  <p className="small mb-0">Don't have account? <a href="RegistrationPage">Create an account</a></p>
                 </div>
               </form>
             </div>
