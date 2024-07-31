@@ -26,6 +26,7 @@
     "jspdf": "^2.5.1",
     "jspdf-autotable": "^3.8.2",
     "module-name": "^0.0.1-security",
+    "pg": "^8.12.0",
     "react": "^18.2.0",
     "react-bootstrap": "^2.10.2",
     "react-chartjs-2": "^5.2.0",
@@ -34,6 +35,7 @@
     "react-icons": "^4.12.0",
     "react-scripts": "^5.0.1",
     "simple-datatables": "^9.0.3",
+    "survey-creator-react": "^1.11.8",
     "web-vitals": "^2.1.4",
     "xlsx": "^0.18.5"
   },
