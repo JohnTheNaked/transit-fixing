@@ -1,29 +1,27 @@
-# Use an official Node.js runtime as a parent image
-FROM node:14 AS build
+# Use the official Node.js image as the base image
+FROM node:16-alpine
 
-# Set the working directory
+# Set the working directory inside the container
 WORKDIR /app
 
-# Copy package.json and package-lock.json
+# Copy package.json and package-lock.json files to the container
 COPY package*.json ./
 
-# Install dependencies
+# Install the dependencies
 RUN npm install
 
-# Copy the rest of the application
+# Copy the rest of the application code to the container
 COPY . .
 
-# Build the React app
+# Build the React application
 RUN npm run build
 
-# Stage 2: Serve the React app using an Nginx server
-FROM nginx:alpine
+# Use a lightweight web server to serve the built application
+# Here we use `serve` which is a static file serving module for Node
+RUN npm install -g serve
 
-# Copy the build files to the Nginx server
-COPY --from=build /app/build /usr/share/nginx/html
+# Expose the port the application will run on
+EXPOSE 8080
 
-# Expose port 80
-EXPOSE 80
-
-# Start the Nginx server
-CMD ["nginx", "-g", "daemon off;"]
+# Start the application
+CMD ["serve", "-s", "build", "-l", "8080"]
