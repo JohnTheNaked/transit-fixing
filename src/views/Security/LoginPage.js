@@ -1,21 +1,35 @@
-// src/views/Security/LoginPage.js
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import auth from '../../utils/auth';
+import {
+  MDBBtn,
+  MDBContainer,
+  MDBCard,
+  MDBCardBody,
+  MDBCardImage,
+  MDBRow,
+  MDBCol,
+  MDBIcon,
+  MDBInput
+} from 'mdb-react-ui-kit';
+
+import logoImage2 from '../../img/logo.png';
+import loginFormImage from '../../img/bus.jpg';
 import '../../styles/Report.css';
+import { logEvent } from '../../middleware/logger';
 
-import logoImage2 from '../../img/tns.png';
+// Define the auth utility functions
+const auth = {
+  password: null,
 
-// Import CSS files
-import '../../vendor/bootstrap/css/bootstrap.min.css';
-import '../../vendor/bootstrap-icons/bootstrap-icons.css';
-import '../../vendor/boxicons/css/boxicons.min.css';
-import '../../vendor/quill/quill.snow.css';
-import '../../vendor/quill/quill.bubble.css';
-import '../../vendor/remixicon/remixicon.css';
-import '../../vendor/simple-datatables/style.css';
+  setPassword(newPassword) {
+    this.password = newPassword;
+  },
+
+  getPassword() {
+    return this.password;
+  },
+};
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
@@ -27,18 +41,11 @@ const LoginPage = () => {
     e.preventDefault();
     setError(null);
 
-    console.log('Login button clicked'); // Debug log
-    console.log('Username:', username); // Debug log
-    console.log('Password:', password); // Debug log
-
     try {
-      // Call the sign-in API
-      const signInResponse = await axios.post('https://tns-security-api-uat.thenakedscientists.co.za/api/Authentication/sign-in', {
+      const signInResponse = await axios.post('https://tns-security-api.thenakedscientists.co.za/api/Authentication/sign-in', {
         username,
         password,
       });
-
-      console.log('Sign-in response:', signInResponse.data); // Debug log
 
       if (!signInResponse.data.isSuccessful || signInResponse.data.data.length === 0) {
         setError('Login failed: Invalid username or password.');
@@ -47,12 +54,12 @@ const LoginPage = () => {
 
       const { userId } = signInResponse.data.data[0];
 
-      // Call the get-user-claims API
-      const userClaimsResponse = await axios.post('https://tns-security-api-uat.thenakedscientists.co.za/api/Security/get-user-claims', {
+      // Log the login attempt
+      logEvent('login_attempt', userId);
+
+      const userClaimsResponse = await axios.post('https://tns-security-api.thenakedscientists.co.za/api/Security/get-user-claims', {
         userId,
       });
-
-      console.log('User claims response:', userClaimsResponse.data); // Debug log
 
       if (!userClaimsResponse.data.isSuccessful || userClaimsResponse.data.data.length === 0) {
         setError('Access denied: Unable to retrieve user claims.');
@@ -65,79 +72,61 @@ const LoginPage = () => {
       const hasAccess = userClaims.some(claim => claim.Role === 'MerchantTeller');
 
       if (hasAccess) {
-        auth.setPassword(password); // Save password in auth (adjust as needed)
-        console.log('Access granted, navigating to dashboard'); // Debug log
-        navigate('/dashboard'); // Redirect to dashboard
+        auth.setPassword(password);
+        navigate('/dashboard');
       } else {
-        console.error('Access denied'); // Debug log
         setError('Access denied: You do not have the required permissions.');
       }
     } catch (error) {
-      console.error('Login failed:', error); // Debug log
-      setError('Login failed: An unexpected error occurred.');
+      if (error.response) {
+        setError(`Login failed: ${error.response.data?.message || 'An unexpected error occurred.'}`);
+      } else if (error.request) {
+        setError('Login failed: No response from the server.');
+      } else {
+        setError('Login failed: An unexpected error occurred.');
+      }
     }
   };
 
   return (
-    <div className="container">
-      <div className="row justify-content-center">
-        <div className="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
-          <div className="d-flex justify-content-center py-4">
-            <a href="index.html" className="logo d-flex align-items-center w-auto">
-              <img src={logoImage2} alt="tns" style={{ width: '60px', height: '120px' }} />
-            </a>
-          </div>
-          <div className="card mb-3">
-            <div className="card-body">
-              <div className="pt-4 pb-2">
-                <h5 className="card-title text-center pb-0 fs-4">Login to Your Account</h5>
-                <p className="text-center small">Enter your username & password to login</p>
+    <MDBContainer className="my-5">
+      <MDBCard>
+        <MDBRow className='g-0'>
+          <MDBCol md='6'>
+            <MDBCardImage src={loginFormImage} alt="login form" className='rounded-start w-100'/>
+          </MDBCol>
+
+          <MDBCol md='6'>
+            <MDBCardBody className='d-flex flex-column'>
+              <div className='d-flex flex-row mt-2'>
+                <MDBIcon fas icon="cubes fa-3x me-3" style={{ color: '#ff6219' }}/>
+                <div className="d-flex justify-content-center w-100">
+                  <img src={logoImage2} alt="Logo" style={{ width: '180px', height: '90px' }} />
+                </div>
               </div>
+              <h5 className="fw-normal my-4 pb-3" style={{letterSpacing: '1px'}}>Sign into your account</h5>
               <form onSubmit={handleLogin} className="row g-3">
-                <div className="col-12">
-                  <label htmlFor="yourUsername" className="form-label">Username</label>
-                  <div className="input-group has-validation">
-                    <span className="input-group-text" id="inputGroupPrepend">@</span>
-                    <input
-                      type="text"
-                      name="username"
-                      className="form-control"
-                      id="yourUsername"
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      required
-                    />
-                    <div className="invalid-feedback">Please enter your username.</div>
-                  </div>
+                <div className='col-12 mb-4'>
+                  <MDBInput label='Email address' id='formControlLg' type='email' size="lg" value={username} onChange={(e) => setUsername(e.target.value)} required/>
                 </div>
-                <div className="col-12">
-                  <label htmlFor="yourPassword" className="form-label">Password</label>
-                  <input
-                    type="password"
-                    name="password"
-                    className="form-control"
-                    id="yourPassword"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
-                  <div className="invalid-feedback">Please enter your password!</div>
+                <div className='col-12 mb-4'>
+                  <MDBInput label='Password' id='formControlLg' type='password' size="lg" value={password} onChange={(e) => setPassword(e.target.value)} required/>
                 </div>
-      
-                <div className="col-12">
-                  <button type="submit" className="btn btn-primary w-100">Login</button>
-                </div>
-                <div className="col-12">
-                  <p className="small mb-0">Don't have an account? <a href="RegistrationPage">Create an account</a></p>
-                </div>
+                <MDBBtn className="mb-4 px-5" color='dark' size='lg'>Login</MDBBtn>
+                <a className="small text-muted" href="#!">Forgot password?</a>
+                <p className="mb-5 pb-lg-2" style={{color: '#393f81'}}>Don't have an account? <a href="RegistrationPage" style={{color: '#393f81'}}>Register here</a></p>
               </form>
               {error && <div className="alert alert-danger mt-3">{error}</div>}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+              <div className='d-flex flex-row justify-content-start'>
+                <a href="#!" className="small text-muted me-1">Terms of use.</a>
+                <a href="#!" className="small text-muted">Privacy policy</a>
+              </div>
+            </MDBCardBody>
+          </MDBCol>
+        </MDBRow>
+      </MDBCard>
+    </MDBContainer>
   );
-};
+}
 
 export default LoginPage;

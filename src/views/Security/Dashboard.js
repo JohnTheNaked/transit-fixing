@@ -7,6 +7,8 @@ import '../../img/systemLogo.png'; // Adjust the path as needed
 import { Collapse } from 'react-bootstrap';
 import { BiChevronDown, BiChevronUp } from 'react-icons/bi';
 import '../../styles/bootstrap.min.css'; // Adjust the path as needed
+import { logEvent } from '../../middleware/logger';
+
 
 // Define the Dashboard component
 const Dashboard = () => {
@@ -292,12 +294,20 @@ const Dashboard = () => {
               <span>List Route</span>
             </a>
           </li>
-          {/* Pages Section */}
+          {/* Login Section */}
           <li className="nav-heading" style={{ fontWeight: "bold" }}>Pages</li>
           <li className="nav-item">
             <a className="nav-link" href="Login">
               <i className="bi bi-box-arrow-in-right"></i>
               <span>Login</span>
+            </a>
+          </li>
+          {/* Logviewer Section */}
+          <li className="nav-heading" style={{ fontWeight: "bold" }}>Pages</li>
+          <li className="nav-item">
+            <a className="nav-link" href="LogViewer">
+              <i className="bi bi-box-arrow-in-right"></i>
+              <span>Log Viewer</span>
             </a>
           </li>
         </ul>

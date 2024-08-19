@@ -11,6 +11,7 @@ import RouteRevenueReport from './components/Report/RouteRevenueReport';
 import ConsumptionReport from './components/Report/ConsumptionReport';
 import MerchantRevenueReport from './components/Report/MerchantRevenueReport';
 import BusRevenueReport from './components/Report/BusRevenueReport';
+import LogViewer from './components/logViewer'; // Ensure this is correctly imported
 
 
 function App() {
@@ -24,6 +25,8 @@ function App() {
       <Route path="/ConsumptionReport" element={<ConsumptionReport/>} />
       <Route path="/MerchantRevenueReport" element={<MerchantRevenueReport/>} />
       <Route path="/BusRevenueReport" element={<BusRevenueReport/>} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/LogViewer" element={<LogViewer />} /> {/* Define the correct path */}
       {/* Add other routes as needed */}
     </Routes>
   );
