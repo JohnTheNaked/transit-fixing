@@ -23,16 +23,5 @@ RUN npm install -g serve
 # Expose the port the application will run on
 EXPOSE 8080
 
-<<<<<<< HEAD
-# Expose port 80
-EXPOSE 80
-
-# Copy custom Nginx configuration
-COPY nginx.conf /etc/nginx/nginx.conf
-
-# Start the Nginx server
-CMD ["nginx", "-g", "daemon off;"]
-=======
 # Start the application
 CMD ["serve", "-s", "build", "-l", "8080"]
->>>>>>> 680d73ec98715159e74315a585ec7b2418468e99

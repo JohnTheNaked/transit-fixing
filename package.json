@@ -16,11 +16,7 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "apexcharts": "^3.48.0",
-<<<<<<< HEAD
-    "axios": "^1.7.3",
-=======
     "axios": "^1.7.2",
->>>>>>> 680d73ec98715159e74315a585ec7b2418468e99
     "bootstrap": "^5.3.3",
     "chart.js": "^4.4.3",
     "exceljs": "^4.4.0",
