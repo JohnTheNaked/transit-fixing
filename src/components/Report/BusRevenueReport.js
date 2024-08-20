@@ -41,7 +41,7 @@ function BusRevenueReport() {
 
   // Fetch data from API URL when component mounts
   useEffect(() => {
-    axios.get('https://localhost:7105/api/Report/vehicle-revenue-report-filters')
+    axios.get('https://transit-api-qa.thenakedscientists.co.za/api/Report/vehicle-revenue-report-filters')
       .then(response => {
         const { tchStatuses, statementConcepts, routes, merchants, vehicles } = response.data;
         console.log('TCH Statuses:', tchStatuses);
@@ -89,7 +89,7 @@ const columns = [
       vehicles: selectedVehicles,
     };
 
-    axios.post('https://localhost:7105/api/Report/vehicle-revenue-report', busRevenueReport, {
+    axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/vehicle-revenue-report', busRevenueReport, {
       headers: { 'Content-Type': 'application/json' }
     })
       .then(response => {

@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react'; // Import useEffect
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Button from '@mui/material/Button';
-import Select from '@mui/material/Select';  
+import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
@@ -10,9 +10,10 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight, faTimes, faFileExcel, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import logoImage2 from '../../img/logo2.png';
 import logoImage1 from '../../img/systemLogo.png';
+import logoBase64 from '../../img/imageData'; // Import the Base64 data from the new file
 import '../../styles/Report.css';
 import { DataGrid } from '@mui/x-data-grid';
-import * as XLSX from 'xlsx';  // Import xlsx library
+import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { writeFile } from 'xlsx';
@@ -39,7 +40,7 @@ function MerchantRevenueReport() {
 
   // Fetch data from API URL when component mounts
   useEffect(() => {
-    axios.get('https://localhost:7105/api/Report/merchant-revenue-report-filters')
+    axios.get('https://transit-api-qa.thenakedscientists.co.za/api/Report/merchant-revenue-report-filters')
       .then(response => {
         const { tchStatuses, statementConcepts, routes, merchants } = response.data;
         console.log('TCH Statuses:', tchStatuses);
@@ -78,7 +79,7 @@ function MerchantRevenueReport() {
       routeId: selectedRoute,
     };
 
-    axios.post('https://localhost:7105/api/Report/merchant-revenue-report', merchantRevenueReport, {
+    axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/merchant-revenue-report', merchantRevenueReport, {
       headers: { 'Content-Type': 'application/json' }
     })
       .then(response => {
