@@ -11,12 +11,15 @@ import { faArrowLeft, faArrowRight, faTimes, faFileExcel, faFilePdf } from '@for
 import logoImage2 from '../../img/logo2.png';
 import logoImage1 from '../../img/systemLogo.png';
 import logoBase64 from '../../img/imageData'; // Import the Base64 data from the new file
+import backgroundImage from '../../img/hol7.jpg';  // Import your background image here
 import '../../styles/Report.css';
 import { DataGrid } from '@mui/x-data-grid';
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import { writeFile } from 'xlsx';
+import loadingGif from '../../img/giphy.gif'; // Replace with the path to your loading gif
+
 
 function MerchantRevenueReport() {
   const [merchants, setMerchants] = useState([]);
@@ -37,6 +40,8 @@ function MerchantRevenueReport() {
   const [rows, setRows] = useState([]);
   let idCounter = 0;
   const rowsWithIds = rows.map(row => ({ ...row, id: idCounter++ }));
+  const [loading, setLoading] = useState(false); // Add a loading state
+
 
   // Fetch data from API URL when component mounts
   useEffect(() => {
@@ -69,6 +74,8 @@ function MerchantRevenueReport() {
   
   // Function to handle the form submission
   const handleQuery = () => {
+    setLoading(true); // Show loading spinner
+
     const merchantRevenueReport = {
       merchantId: selectedMerchant,
       rejectReason: "",
@@ -84,9 +91,11 @@ function MerchantRevenueReport() {
     })
       .then(response => {
         setRows(response.data);
+        setLoading(false); // Hide loading spinner
         console.log('Data fetched successfully:', response.data);
       })
       .catch(error => {
+        setLoading(false); // Hide loading spinner in case of an error
         console.error('Error fetching DataGrid data:', error);
       });
 
@@ -110,7 +119,10 @@ function MerchantRevenueReport() {
     setQueryResult([]);
   };
 
-
+  // Sidebar toggle function
+  const toggleSidebar = () => {
+    document.body.classList.toggle('toggle-sidebar');
+  };
 
   // Function to handle export to Excel
   const handleExportToExcel = () => {
@@ -135,40 +147,102 @@ function MerchantRevenueReport() {
     // Create the worksheet and workbook
     const worksheet = XLSX.utils.json_to_sheet(rows);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Consumption Report');
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Merchant Report');
   
     // Generate the filename with timestamp
-    const filename = `ConsumptionReport_${timestamp}.xlsx`;
+    const filename = `MerchantReport_${timestamp}.xlsx`;
   
     // Write the workbook to a file
     XLSX.writeFile(workbook, filename);
   };
   
     // Function to handle export to PDF
-    const handleExportToPDF = () => {
-      const doc = new jsPDF();
-      doc.autoTable({
-        head: [columns.map(col => col.headerName)],
-        body: rows.map(row => columns.map(col => row[col.field])),
-      });
-      doc.save('ConsumptionReport.pdf');
+  const handleExportToPDF = () => {
+    const doc = new jsPDF('landscape');
+  
+    // Base64 image of the logo provided by you
+    doc.addImage(logoBase64, 'PNG', 220, 15, 70, 36); // Adjust the position and size as needed
+    
+    // Add title
+    doc.setFontSize(18);
+    doc.text('Merchant Report', 14, 22);
+  
+    // Add subtitle
+    doc.setFontSize(12);
+    doc.text(`Generated on: ${new Date().toLocaleString()}`, 14, 30);
+  
+    // Add table header
+    const tableColumn = columns.map(col => col.headerName);
+    const tableRows = rows.map(row => columns.map(col => row[col.field]));
+  
+    // Add table with autoTable
+    doc.autoTable({
+      head: [tableColumn],
+      body: tableRows,
+      startY: 50, // Adjust startY to prevent overlap with the logo
+      theme: 'striped',
+      styles: { fontSize: 8, cellPadding: 2 },
+      headStyles: { fillColor: [44, 62, 80] }, // Customize header background color
+      alternateRowStyles: { fillColor: [245, 245, 245] }, // Alternating row colors
+    });
+  
+    // Add footer with page numbers
+    const pageCount = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.setFontSize(10);
+      doc.text(`Page ${i} of ${pageCount}`, doc.internal.pageSize.getWidth() - 30, doc.internal.pageSize.getHeight() - 10);
+    }
+  
+    // Generate the current date and time string in South African time
+    const now = new Date();
+    const options = {
+      timeZone: 'Africa/Johannesburg',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
     };
+  
+    const formatter = new Intl.DateTimeFormat('en-GB', options);
+    const [{ value: month }, , { value: day }, , { value: year }, , { value: hour }, , { value: minute }, , { value: second }] = formatter.formatToParts(now);
+  
+    const timestamp = `${year}-${month}-${day} ${hour}-${minute}-${second}`;
+  
+    // Generate the filename with timestamp
+    const filename = `MerchantReport_${timestamp}.pdf`;
+  
+    // Save the PDF with the generated filename
+    doc.save(filename);
+  };
 
   return (
     <>
-      {/* ======= Header ======= */}
-      <header id="header" className="header fixed-top d-flex align-items-center">
-        <div className="d-flex align-items-center justify-content-between">
-          <a href=" " className="logo d-flex align-items-center">
-            <img src={logoImage1} alt="" />
-            <span className="d-none d-lg-block">TNS Ticketing Transit</span>
-          </a>
-          <i className="bi bi-list toggle-sidebar-btn"></i>
-        </div>
-      </header>
-      {/* End Header */}
+  {/* ======= Header ======= */}
+  <header id="header" className="header fixed-top d-flex align-items-center">
+    <div className="d-flex align-items-center justify-content-between w-100">
+      {/* Sidebar toggle button and logo on the left side */}
+      <div className="d-flex align-items-center">
+        <i className="bi bi-list toggle-sidebar-btn" onClick={toggleSidebar}></i>
+        
+        {/* Logo next to the sidebar toggle button */}
+        <a href=" " className="logo d-flex align-items-center">
+          <img src={logoImage1} alt="Company Logo" className="logo-img" />
+        </a>
+      </div>
 
-    <aside id="sidebar" className="sidebar">
+      <div className="header-right-content">
+        {/* Add any additional content here */}
+      </div>
+    </div>
+  </header>
+
+
+      {/* End Header */}
+      <aside id="sidebar" className="sidebar">
       <ul className="sidebar-nav" id="sidebar-nav">
         <li className="nav-item">
           <a className="nav-link" href="dashboard#">
@@ -201,34 +275,34 @@ function MerchantRevenueReport() {
                   <span>Route Revenue Report</span>
               </a>
           </li>
-
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Route Management</li>
-        <li className="nav-item">
-          <a className="nav-link" href="CreateRoute">
-            <i className="bi bi-card-list"></i>
-                <span>Create Route</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="ListRoute">
-            <i className="bi bi-card-list"></i>
-                  <span>List Route</span>
-              </a>
-          </li>
-
-      
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Pages</li>
-        <li className="nav-item">
-          <a className="nav-link" href="Login">
-            <i className="bi bi-box-arrow-in-right"></i>
-            <span>Login</span>
-          </a>
-        </li>
       </ul>
     </aside>
 
       {/* Main Content */}
-      <main id="main" className="main">
+      <main
+      id="main"
+      className="main"
+      style={{
+        backgroundImage: `url(${backgroundImage})`, // Use the imported image
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        minHeight: '100vh',
+        padding: '20px',
+        position: 'relative', // Set relative positioning to main
+        zIndex: 1, // Ensure content stays above the background
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(255, 255, 255, 0.8)', // Add a slight transparent overlay behind content
+          zIndex: -1, // Keep the overlay behind the content
+        }}
+      ></div>
         <div className="pagetitle">
           <h1>Merchant Revenue Report</h1>
           <nav>
@@ -243,6 +317,13 @@ function MerchantRevenueReport() {
         </div>
 
         <div className="header-spacing"></div>
+
+        {/* Loading GIF */}
+        {loading && (
+          <div className="loading-overlay">
+            <img src={loadingGif} alt="Loading..." className="loading-gif" />
+          </div>
+        )}
 
         <Grid container spacing={2}>
           <Grid item xs={12} sm={6} md={3}>
@@ -375,7 +456,7 @@ function MerchantRevenueReport() {
 
         <div className="row" style={{ marginBottom: '20px', marginTop: '20px' }}>
           <div className="col">
-          <Button variant="contained" onClick={handleQuery} className="query-button">
+            <Button variant="contained" onClick={handleQuery} className="query-button">
               <FontAwesomeIcon icon={faArrowRight} /> Query
             </Button>
             <Button variant="contained" color="secondary" onClick={handleReset} className="reset-button">
@@ -383,12 +464,12 @@ function MerchantRevenueReport() {
             </Button>
           </div>
           <div className="col-auto">
-            <Button variant="contained" className="export-button" onClick={handleExportToExcel}>
+            <Button variant="contained" className="export-button"  color="success" onClick={handleExportToExcel}>
               <FontAwesomeIcon icon={faFileExcel} style={{marginRight: '5px' }} /> Export to Excel
             </Button>
           </div>
           <div className="col-auto">
-            <Button variant="contained" className="export-button" onClick={handleExportToPDF} style={{ marginLeft: '10px' }}>
+            <Button variant="contained" className="export-button" color="error" onClick={handleExportToPDF} style={{ marginLeft: '10px' }}>
               <FontAwesomeIcon icon={faFilePdf} style={{marginRight: '5px' }} /> Export to PDF
             </Button>
           </div>
@@ -398,7 +479,7 @@ function MerchantRevenueReport() {
           <DataGrid
             rows={rowsWithIds}
             columns={columns}
-            pageSize={1}
+            pageSize={5}
             disableSelectionOnClick
             headerClassName="datagrid-header"
           />

@@ -8,6 +8,7 @@ import { Collapse } from 'react-bootstrap';
 import { BiChevronDown, BiChevronUp } from 'react-icons/bi';
 import '../../styles/bootstrap.min.css'; // Adjust the path as needed
 import { logEvent } from '../../middleware/logger';
+import backgroundImage from '../../img/hol7.jpg';  // Import your background image here
 
 
 // Define the Dashboard component
@@ -23,6 +24,27 @@ const Dashboard = () => {
   const topCardsRef = useRef(null);
   const onlineBusesRef = useRef(null);
   const offlineBusesRef = useRef(null);
+  
+
+  // Sidebar toggle functionality
+  useEffect(() => {
+    const toggleButton = document.querySelector('.toggle-sidebar-btn');
+    const sidebar = document.querySelector('.sidebar');
+    const mainContent = document.querySelector('#main');
+    const footer = document.querySelector('#footer');
+    
+    toggleButton.addEventListener('click', () => {
+      sidebar.classList.toggle('toggle-sidebar');
+      mainContent.classList.toggle('toggle-sidebar');
+      if (footer) {
+        footer.classList.toggle('toggle-sidebar');
+      }
+    });
+
+    return () => {
+      toggleButton.removeEventListener('click', () => {});
+    };
+  }, []);
 
   // useEffect to create and destroy charts
   useEffect(() => {
@@ -137,6 +159,11 @@ const Dashboard = () => {
     };
   }, []);
 
+    // Sidebar toggle function
+const toggleSidebar = () => {
+  document.body.classList.toggle('toggle-sidebar');
+};
+
   // useEffect for creating and destroying additional charts
   useEffect(() => {
     // Sample data for Recent Activity Chart
@@ -232,90 +259,90 @@ const Dashboard = () => {
   // JSX to render the component
   return (
     <>
-      {/* Header Section */}
-      <header id="header" className="header fixed-top d-flex align-items-center">
-        <div className="d-flex align-items-center justify-content-between">
-          <a href=" " className="logo d-flex align-items-center">
-            <img src={logoImage1} alt="" />
-            <span className="d-none d-lg-block">TNS Ticketing Transit</span>
-          </a>
-          <i className="bi bi-list toggle-sidebar-btn"></i>
-        </div>
-      </header>
-      {/* End Header */}
+  {/* ======= Header ======= */}
+  <header id="header" className="header fixed-top d-flex align-items-center">
+    <div className="d-flex align-items-center justify-content-between w-100">
+      {/* Sidebar toggle button and logo on the left side */}
+      <div className="d-flex align-items-center">
+        <i className="bi bi-list toggle-sidebar-btn" onClick={toggleSidebar}></i>
+        
+        {/* Logo next to the sidebar toggle button */}
+        <a href=" " className="logo d-flex align-items-center">
+          <img src={logoImage1} alt="Company Logo" className="logo-img" />
+        </a>
+      </div>
 
-      {/* Sidebar Section */}
+      <div className="header-right-content">
+        {/* Add any additional content here */}
+      </div>
+    </div>
+  </header>
+
+
+      {/* End Header */}
       <aside id="sidebar" className="sidebar">
-        <ul className="sidebar-nav" id="sidebar-nav">
-          {/* Dashboard Link */}
-          <li className="nav-item">
-            <a className="nav-link" href="dashboard#">
-              <i className="bi bi-grid"></i>
-              <span>Dashboard</span>
-            </a>
+      <ul className="sidebar-nav" id="sidebar-nav">
+        <li className="nav-item">
+          <a className="nav-link" href="dashboard#">
+            <i className="bi bi-grid"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li className="nav-heading" style={{ fontWeight: "bold" }}>Reports</li>
+        <li className="nav-item">
+          <a className="nav-link" href="BusRevenueReport">
+            <i className="bi bi-card-list"></i>
+                  <span>Bus Revenue Report</span>
+              </a>
+            </li>
+            <li className="nav-item">
+          <a className="nav-link" href="ConsumptionReport">
+            <i className="bi bi-card-list"></i>
+                  <span>Consumption Report</span>
+              </a>
+            </li>
+            <li className="nav-item">
+          <a className="nav-link" href="MerchantRevenueReport">
+            <i className="bi bi-card-list"></i>
+                <span>Merchant Revenue Report</span>
+              </a>
+            </li>
+            <li className="nav-item">
+          <a className="nav-link" href="RouteRevenueReport">
+            <i className="bi bi-card-list"></i>
+                  <span>Route Revenue Report</span>
+              </a>
           </li>
-          {/* Reports Section */}
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Reports</li>
-          <li className="nav-item">
-            <a className="nav-link" href="BusRevenueReport">
-              <i className="bi bi-card-list"></i>
-              <span>Bus Revenue Report</span>
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="ConsumptionReport">
-              <i className="bi bi-card-list"></i>
-              <span>Consumption Report</span>
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="MerchantRevenueReport">
-              <i className="bi bi-card-list"></i>
-              <span>Merchant Revenue Report</span>
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="RouteRevenueReport">
-              <i className="bi bi-card-list"></i>
-              <span>Route Revenue Report</span>
-            </a>
-          </li>
-          {/* Route Management Section */}
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Route Management</li>
-          <li className="nav-item">
-            <a className="nav-link" href="CreateRoute">
-              <i className="bi bi-card-list"></i>
-              <span>Create Route</span>
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="ListRoute">
-              <i className="bi bi-card-list"></i>
-              <span>List Route</span>
-            </a>
-          </li>
-          {/* Login Section */}
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Pages</li>
-          <li className="nav-item">
-            <a className="nav-link" href="Login">
-              <i className="bi bi-box-arrow-in-right"></i>
-              <span>Login</span>
-            </a>
-          </li>
-          {/* Logviewer Section */}
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Pages</li>
-          <li className="nav-item">
-            <a className="nav-link" href="LogViewer">
-              <i className="bi bi-box-arrow-in-right"></i>
-              <span>Log Viewer</span>
-            </a>
-          </li>
-        </ul>
-      </aside>
+      </ul>
+    </aside>
       {/* End Sidebar */}
+    
 
       {/* Main Content */}
-      <main id="main" className="main" style={{ backgroundImage: `url('../../img/hol7.jpg')` }}>
+      <main
+      id="main"
+      className="main"
+      style={{
+        backgroundImage: `url(${backgroundImage})`, // Use the imported image
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        minHeight: '100vh',
+        padding: '20px',
+        position: 'relative', // Set relative positioning to main
+        zIndex: 1, // Ensure content stays above the background
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(255, 255, 255, 0.8)', // Add a slight transparent overlay behind content
+          zIndex: -1, // Keep the overlay behind the content
+        }}
+      ></div>
         {/* Page Title */}
         <div className="pagetitle">
           <h1>Welcome to TNS PAY DASHBOARD</h1>

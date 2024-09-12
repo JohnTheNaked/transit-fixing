@@ -37,6 +37,7 @@
     "react-scripts": "^5.0.1",
     "simple-datatables": "^9.0.3",
     "survey-creator-react": "^1.11.8",
+    "tw-elements-react": "^1.0.0-alpha-end",
     "web-vitals": "^2.1.4",
     "xlsx": "^0.18.5"
   },

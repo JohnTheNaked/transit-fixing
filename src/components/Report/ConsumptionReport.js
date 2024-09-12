@@ -10,12 +10,15 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight, faTimes, faFileExcel, faFilePdf } from '@fortawesome/free-solid-svg-icons';
 import logoImage2 from '../../img/logo2.png';
 import logoImage1 from '../../img/systemLogo.png';
-import logoBase64 from '../../img/imageData'; // Import the Base64 data from the new file
+import logoBase64 from '../../img/imageData'; // 
+import backgroundImage from '../../img/hol7.jpg';  // Import your background image here
 import '../../styles/Report.css';
 import { DataGrid } from '@mui/x-data-grid';
 import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
+import loadingGif from '../../img/giphy.gif'; // Replace with the path to your loading gif
+
 
 function ConsumptionReport() {
   const [merchants, setMerchants] = useState([]);
@@ -36,6 +39,7 @@ function ConsumptionReport() {
   const [rows, setRows] = useState([]);
   let idCounter = 0;
   const rowsWithIds = rows.map(row => ({ ...row, id: idCounter++ }));
+  const [loading, setLoading] = useState(false); // Add a loading state
 
   // Fetch data from API URL when component mounts
   useEffect(() => {
@@ -87,6 +91,8 @@ function ConsumptionReport() {
 
   // Function to handle the form submission
   const handleQuery = () => {
+    setLoading(true); // Show loading spinner
+
     const consumptionReportRequest = {
       merchantId: selectedMerchant,
       rejectReason: "",
@@ -102,14 +108,13 @@ function ConsumptionReport() {
     })
       .then(response => {
         setRows(response.data);
+        setLoading(false); // Hide loading spinner
         console.log('Data fetched successfully:', response.data);
       })
       .catch(error => {
+        setLoading(false); // Hide loading spinner in case of an error
         console.error('Error fetching DataGrid data:', error);
       });
-
-    console.log('Filtered Rows:', consumptionReportRequest);
-    setQueryResult(consumptionReportRequest);
   };
 
   // Function to handle form reset
@@ -158,6 +163,11 @@ function ConsumptionReport() {
     // Write the workbook to a file
     XLSX.writeFile(workbook, filename);
   };
+
+  // Sidebar toggle function
+const toggleSidebar = () => {
+  document.body.classList.toggle('toggle-sidebar');
+};
 
   // Function to handle export to PDF
   const handleExportToPDF = () => {
@@ -224,17 +234,27 @@ function ConsumptionReport() {
   
 
   return (
-    <>
-      {/* ======= Header ======= */}
-      <header id="header" className="header fixed-top d-flex align-items-center">
-        <div className="d-flex align-items-center justify-content-between">
-          <a href=" " className="logo d-flex align-items-center">
-            <img src={logoImage1} alt="" />
-            <span className="d-none d-lg-block">TNS Ticketing Transit</span>
-          </a>
-          <i className="bi bi-list toggle-sidebar-btn"></i>
-        </div>
-      </header>
+<>
+  {/* ======= Header ======= */}
+  <header id="header" className="header fixed-top d-flex align-items-center">
+    <div className="d-flex align-items-center justify-content-between w-100">
+      {/* Sidebar toggle button and logo on the left side */}
+      <div className="d-flex align-items-center">
+        <i className="bi bi-list toggle-sidebar-btn" onClick={toggleSidebar}></i>
+        
+        {/* Logo next to the sidebar toggle button */}
+        <a href=" " className="logo d-flex align-items-center">
+          <img src={logoImage1} alt="Company Logo" className="logo-img" />
+        </a>
+      </div>
+
+      <div className="header-right-content">
+        {/* Add any additional content here */}
+      </div>
+    </div>
+  </header>
+
+
       {/* End Header */}
       <aside id="sidebar" className="sidebar">
       <ul className="sidebar-nav" id="sidebar-nav">
@@ -269,33 +289,34 @@ function ConsumptionReport() {
                   <span>Route Revenue Report</span>
               </a>
           </li>
-
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Route Management</li>
-        <li className="nav-item">
-          <a className="nav-link" href="CreateRoute">
-            <i className="bi bi-card-list"></i>
-                <span>Create Route</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="ListRoute">
-            <i className="bi bi-card-list"></i>
-                  <span>List Route</span>
-              </a>
-          </li>
-
-      
-          <li className="nav-heading" style={{ fontWeight: "bold" }}>Pages</li>
-        <li className="nav-item">
-          <a className="nav-link" href="Login">
-            <i className="bi bi-box-arrow-in-right"></i>
-            <span>Login</span>
-          </a>
-        </li>
       </ul>
     </aside>
+
       {/* Main Content */}
-      <main id="main" className="main">
+      <main
+      id="main"
+      className="main"
+      style={{
+        backgroundImage: `url(${backgroundImage})`, // Use the imported image
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        minHeight: '100vh',
+        padding: '20px',
+        position: 'relative', // Set relative positioning to main
+        zIndex: 1, // Ensure content stays above the background
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(255, 255, 255, 0.8)', // Add a slight transparent overlay behind content
+          zIndex: -1, // Keep the overlay behind the content
+        }}
+      ></div>
         <div className="pagetitle">
           <h1>Consumption Report</h1>
           <nav>
@@ -310,6 +331,13 @@ function ConsumptionReport() {
         </div>
 
         <div className="header-spacing"></div>
+
+        {/* Loading GIF */}
+        {loading && (
+          <div className="loading-overlay">
+            <img src={loadingGif} alt="Loading..." className="loading-gif" />
+          </div>
+        )}
 
         <Grid container spacing={2}>
           <Grid item xs={12} sm={6} md={3}>
@@ -473,7 +501,7 @@ function ConsumptionReport() {
           <DataGrid
             rows={rowsWithIds}
             columns={columns}
-            pageSize={1}
+            pageSize={5}
             disableSelectionOnClick
             headerClassName="datagrid-header"
           />
