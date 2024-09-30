@@ -46,7 +46,7 @@ function RouteRevenueReport() {
 
     // Fetch data from API URL when component mounts
     useEffect(() => {
-      axios.get('https://transit-api-qa.thenakedscientists.co.za/api/Report/route-revenue-report-filters')
+      axios.get('https://transit-api.thenakedscientists.co.za/api/Report/route-revenue-report-filters')
         .then(response => {
           // Extract tchStatuses and statementConcepts from API response
           const { tchStatuses, statementConcepts, routes, merchants } = response.data;
@@ -94,7 +94,7 @@ const handleQuery = () => {
   };
 
   // Send a POST request with JSON body
-  axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/route-revenue-report', routeRevenueReportRequest,
+  axios.post('https://transit-api.thenakedscientists.co.za/api/Report/route-revenue-report', routeRevenueReportRequest,
   {
     headers: {
       'Content-Type': 'application/json',

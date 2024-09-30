@@ -47,7 +47,7 @@ function BusRevenueReport() {
 
   // Fetch data from API URL when component mounts
   useEffect(() => {
-    axios.get('https://transit-api-qa.thenakedscientists.co.za/api/Report/vehicle-revenue-report-filters')
+    axios.get('https://transit-api.thenakedscientists.co.za/api/Report/vehicle-revenue-report-filters')
       .then(response => {
         const { tchStatuses, statementConcepts, routes, merchants, vehicles } = response.data;
         console.log('TCH Statuses:', tchStatuses);
@@ -74,11 +74,6 @@ const columns = [
   { field: 'registration', headerName: 'Registration', width: 150 },
   { field: 'transactionQuantity', headerName: 'Transaction Quantity', width: 150 },
   { field: 'transactionTotalAmount', headerName: 'Transaction Total Amount', width: 150 },
-  { field: 'receivingTime', headerName: 'Receiving Time', width: 305 },
-  { field: 'station', headerName: 'Station', width: 305 },
-  { field: 'merchantOrder', headerName: 'Merchant Order', width: 305 },
-  { field: 'rejectReason', headerName: 'Reason for Reject', width: 305 },
-  { field: 'transStatus', headerName: 'Trans Status', width: 305 },
 ];
 
 
@@ -97,7 +92,7 @@ const columns = [
       vehicles: selectedVehicles,
     };
 
-    axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/vehicle-revenue-report', busRevenueReport, {
+    axios.post('https://transit-api.thenakedscientists.co.za/api/Report/vehicle-revenue-report', busRevenueReport, {
       headers: { 'Content-Type': 'application/json' }
     })
       .then(response => {
@@ -504,7 +499,7 @@ const handleExportToExcel = () => {
         <div style={{ height: 350, width: '100%' }}>
           <DataGrid
             rows={rowsWithIds}
-            columns={columns}
+            columns={columns.map((column) => ({ ...column, flex: 1 }))}
             pageSize={5}
             disableSelectionOnClick
             headerClassName="datagrid-header"

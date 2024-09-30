@@ -103,7 +103,7 @@ function ConsumptionReport() {
       routeId: selectedRoute,
     };
 
-    axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/consumption-report', consumptionReportRequest, {
+    axios.post('https://transit-api.thenakedscientists.co.za/api/Report/consumption-report', consumptionReportRequest, {
       headers: { 'Content-Type': 'application/json' }
     })
       .then(response => {
