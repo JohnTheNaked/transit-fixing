@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate for navigation
 import Chart from 'chart.js/auto';
 import logoImage2 from '../../img/logo2.png';
 import logoImage1 from '../../img/systemLogo.png';
@@ -24,6 +25,7 @@ const Dashboard = () => {
   const topCardsRef = useRef(null);
   const onlineBusesRef = useRef(null);
   const offlineBusesRef = useRef(null);
+  const navigate = useNavigate(); // For logout navigation
   
 
   // Sidebar toggle functionality
@@ -164,6 +166,12 @@ const toggleSidebar = () => {
   document.body.classList.toggle('toggle-sidebar');
 };
 
+ // Logout function
+ const handleLogout = () => {
+  localStorage.removeItem('authToken'); // Clear user authentication data
+  navigate('/login', { replace: true }); // Redirect to login and disable back navigation
+};
+
   // useEffect for creating and destroying additional charts
   useEffect(() => {
     // Sample data for Recent Activity Chart
@@ -281,40 +289,47 @@ const toggleSidebar = () => {
 
       {/* End Header */}
       <aside id="sidebar" className="sidebar">
-      <ul className="sidebar-nav" id="sidebar-nav">
-        <li className="nav-item">
-          <a className="nav-link" href="dashboard#">
-            <i className="bi bi-grid"></i>
-            <span>Dashboard</span>
-          </a>
-        </li>
-        <li className="nav-heading" style={{ fontWeight: "bold" }}>Reports</li>
-        <li className="nav-item">
-          <a className="nav-link" href="BusRevenueReport">
-            <i className="bi bi-card-list"></i>
-                  <span>Bus Revenue Report</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="ConsumptionReport">
-            <i className="bi bi-card-list"></i>
-                  <span>Consumption Report</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="MerchantRevenueReport">
-            <i className="bi bi-card-list"></i>
-                <span>Merchant Revenue Report</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="RouteRevenueReport">
-            <i className="bi bi-card-list"></i>
-                  <span>Route Revenue Report</span>
-              </a>
+        <ul className="sidebar-nav" id="sidebar-nav">
+          <li className="nav-item">
+            <a className="nav-link" href="dashboard#">
+              <i className="bi bi-grid"></i>
+              <span>Dashboard</span>
+            </a>
           </li>
-      </ul>
-    </aside>
+          <li className="nav-heading" style={{ fontWeight: "bold" }}>Reports</li>
+          <li className="nav-item">
+            <a className="nav-link" href="BusRevenueReport">
+              <i className="bi bi-card-list"></i>
+              <span>Bus Revenue Report</span>
+            </a>
+          </li>
+          <li className="nav-item">
+            <a className="nav-link" href="ConsumptionReport">
+              <i className="bi bi-card-list"></i>
+              <span>Consumption Report</span>
+            </a>
+          </li>
+          <li className="nav-item">
+            <a className="nav-link" href="MerchantRevenueReport">
+              <i className="bi bi-card-list"></i>
+              <span>Merchant Revenue Report</span>
+            </a>
+          </li>
+          <li className="nav-item">
+            <a className="nav-link" href="RouteRevenueReport">
+              <i className="bi bi-card-list"></i>
+              <span>Route Revenue Report</span>
+            </a>
+          </li>
+          <li className="nav-heading" style={{ fontWeight: "bold" }}>Log Out</li>
+          <li className="nav-item">
+            <button className="nav-link" onClick={handleLogout}>
+              <i className="bi bi-box-arrow-right"></i>
+              <span>Log Out</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
       {/* End Sidebar */}
     
 

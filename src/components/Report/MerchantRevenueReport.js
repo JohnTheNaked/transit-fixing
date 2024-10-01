@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate for navigation
 import axios from 'axios';
 import Button from '@mui/material/Button';
 import Select from '@mui/material/Select';
@@ -41,6 +42,8 @@ function MerchantRevenueReport() {
   let idCounter = 0;
   const rowsWithIds = rows.map(row => ({ ...row, id: idCounter++ }));
   const [loading, setLoading] = useState(false); // Add a loading state
+  const navigate = useNavigate(); // For logout navigation
+
 
 
   // Fetch data from API URL when component mounts
@@ -122,6 +125,12 @@ function MerchantRevenueReport() {
   // Sidebar toggle function
   const toggleSidebar = () => {
     document.body.classList.toggle('toggle-sidebar');
+  };
+
+   // Logout function
+   const handleLogout = () => {
+    localStorage.removeItem('authToken'); // Clear user authentication data
+    navigate('/login', { replace: true }); // Redirect to login and disable back navigation
   };
 
   // Function to handle export to Excel
@@ -243,40 +252,47 @@ function MerchantRevenueReport() {
 
       {/* End Header */}
       <aside id="sidebar" className="sidebar">
-      <ul className="sidebar-nav" id="sidebar-nav">
-        <li className="nav-item">
-          <a className="nav-link" href="dashboard#">
-            <i className="bi bi-grid"></i>
-            <span>Dashboard</span>
-          </a>
-        </li>
-        <li className="nav-heading" style={{ fontWeight: "bold" }}>Reports</li>
-        <li className="nav-item">
-          <a className="nav-link" href="BusRevenueReport">
-            <i className="bi bi-card-list"></i>
-                  <span>Bus Revenue Report</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="ConsumptionReport">
-            <i className="bi bi-card-list"></i>
-                  <span>Consumption Report</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="MerchantRevenueReport">
-            <i className="bi bi-card-list"></i>
-                <span>Merchant Revenue Report</span>
-              </a>
-            </li>
-            <li className="nav-item">
-          <a className="nav-link" href="RouteRevenueReport">
-            <i className="bi bi-card-list"></i>
-                  <span>Route Revenue Report</span>
-              </a>
+        <ul className="sidebar-nav" id="sidebar-nav">
+          <li className="nav-item">
+            <a className="nav-link" href="dashboard#">
+              <i className="bi bi-grid"></i>
+              <span>Dashboard</span>
+            </a>
           </li>
-      </ul>
-    </aside>
+          <li className="nav-heading" style={{ fontWeight: "bold" }}>Reports</li>
+          <li className="nav-item">
+            <a className="nav-link" href="BusRevenueReport">
+              <i className="bi bi-card-list"></i>
+              <span>Bus Revenue Report</span>
+            </a>
+          </li>
+          <li className="nav-item">
+            <a className="nav-link" href="ConsumptionReport">
+              <i className="bi bi-card-list"></i>
+              <span>Consumption Report</span>
+            </a>
+          </li>
+          <li className="nav-item">
+            <a className="nav-link" href="MerchantRevenueReport">
+              <i className="bi bi-card-list"></i>
+              <span>Merchant Revenue Report</span>
+            </a>
+          </li>
+          <li className="nav-item">
+            <a className="nav-link" href="RouteRevenueReport">
+              <i className="bi bi-card-list"></i>
+              <span>Route Revenue Report</span>
+            </a>
+          </li>
+          <li className="nav-heading" style={{ fontWeight: "bold" }}>Log Out</li>
+          <li className="nav-item">
+            <button className="nav-link" onClick={handleLogout}>
+              <i className="bi bi-box-arrow-right"></i>
+              <span>Log Out</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
 
       {/* Main Content */}
       <main

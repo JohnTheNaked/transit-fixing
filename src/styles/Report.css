@@ -153,14 +153,14 @@ body.toggle-sidebar #main {
 
 .login::before {
   left: 47%;
-  bottom: -63%;
+  bottom: -73%;
   background-color: rgb(23, 212, 80);
   animation: waves 6s infinite linear;
 }
 
 .login::after {
   left: 35%;
-  bottom: -87%;
+  bottom: -90%;
   background-color: rgba(26, 110, 51, 0.856);
   animation: waves 7s infinite;
 }
@@ -187,7 +187,7 @@ body.toggle-sidebar #main {
   margin-top: 10px;
   border-radius: 5px;
   background-color: rgb(21, 155, 61);
-  transition: background-color 300ms;
+  transition: background-color 200ms;
 }
 
 .login button:hover {
@@ -263,3 +263,29 @@ body.toggle-sidebar #main {
 .toggle-sidebar .sidebar {
   left: -300px; /* Hide the sidebar when toggled */
 }
+
+.custom-input {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 2px solid #aaa; /* Visible border */
+  border-radius: 4px;
+  font-size: 16px;
+  background-color: white;
+  outline: none;
+}
+
+/* Change border color when focused */
+.custom-input:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 5px rgba(33, 150, 243, 0.5);
+}
+
+/* Optional hover effect */
+.custom-input:hover {
+  border-color: #777;
+}
+
+

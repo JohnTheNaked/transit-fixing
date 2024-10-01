@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { TEInput } from 'tw-elements-react';
 import { logEvent } from '../../middleware/logger';
 import '../../styles/Report.css';
 import logo from '../../img/systemLogo.png'; // Import your company logo
@@ -45,7 +44,6 @@ const LoginPage = () => {
       }
 
       const { userId } = signInResponse.data.data[0];
-
       logEvent('login_attempt', userId);
 
       const userClaimsResponse = await axios.post('https://tns-security-api.thenakedscientists.co.za/api/Security/get-user-claims', {
@@ -63,7 +61,10 @@ const LoginPage = () => {
 
       if (hasAccess) {
         auth.setPassword(password);
-        navigate('/dashboard');
+        localStorage.setItem('authToken', 'some-token'); // Save an auth token
+
+        // Use replace to prevent back navigation to the login page
+        navigate('/dashboard', { replace: true });
       } else {
         setError('Access denied: You do not have the required permissions.');
       }
@@ -105,25 +106,27 @@ const LoginPage = () => {
         <form onSubmit={handleLogin}>
           <h2 className="text-center text-lg mb-6">Login</h2>
 
-          <TEInput
+          <input
             type="email"
-            label="Email address"
+            placeholder="Email address"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
             className="custom-input"
           />
 
-          <TEInput
+          <input
             type="password"
-            label="Password"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
             className="custom-input"
           />
 
-          <button className="login-button" type="submit">Login</button>
+          <button className="login-button" type="submit">
+            {loading ? '...' : 'Login'}
+          </button>
 
           {error && <div className="text-center text-red-500 mt-3">{error}</div>}
         </form>
