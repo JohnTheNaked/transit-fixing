@@ -364,7 +364,6 @@ const toggleSidebar = () => {
           <nav>
             <ol className="breadcrumb">
               <li className="breadcrumb-item"><a href="dashboard#">Home</a></li>
-              <li className="breadcrumb-item active">Dashboard</li>
             </ol>
           </nav>
           <div style={{ textAlign: 'center' }}>

@@ -106,7 +106,7 @@ function ConsumptionReport() {
       routeId: selectedRoute,
     };
 
-    axios.post('https://transit-api.thenakedscientists.co.za/api/Report/consumption-report', consumptionReportRequest, {
+    axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/consumption-report', consumptionReportRequest, {
       headers: { 'Content-Type': 'application/json' }
     })
       .then(response => {
@@ -338,7 +338,6 @@ const toggleSidebar = () => {
           <nav>
             <ol className="breadcrumb">
               <li className="breadcrumb-item"><a href="dashboard#">Home</a></li>
-              <li className="breadcrumb-item active">Dashboard</li>
             </ol>
           </nav>
           <div style={{ textAlign: 'center' }}>

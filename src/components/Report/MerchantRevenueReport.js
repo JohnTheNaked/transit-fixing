@@ -48,7 +48,7 @@ function MerchantRevenueReport() {
 
   // Fetch data from API URL when component mounts
   useEffect(() => {
-    axios.get('https://transit-api.thenakedscientists.co.za/api/Report/merchant-revenue-report-filters')
+    axios.get('https://transit-api-qa.thenakedscientists.co.za/api/Report/merchant-revenue-report-filters')
       .then(response => {
         const { tchStatuses, statementConcepts, routes, merchants } = response.data;
         console.log('TCH Statuses:', tchStatuses);
@@ -89,7 +89,7 @@ function MerchantRevenueReport() {
       routeId: selectedRoute,
     };
 
-    axios.post('https://transit-api.thenakedscientists.co.za/api/Report/merchant-revenue-report', merchantRevenueReport, {
+    axios.post('https://transit-api-qa.thenakedscientists.co.za/api/Report/merchant-revenue-report', merchantRevenueReport, {
       headers: { 'Content-Type': 'application/json' }
     })
       .then(response => {
@@ -324,7 +324,6 @@ function MerchantRevenueReport() {
           <nav>
             <ol className="breadcrumb">
               <li className="breadcrumb-item"><a href="dashboard#">Home</a></li>
-              <li className="breadcrumb-item active">Dashboard</li>
             </ol>
           </nav>
           <div style={{ textAlign: 'center' }}>

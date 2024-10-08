@@ -32,7 +32,7 @@ const LoginPage = () => {
     setLoading(true); // Show loading spinner
 
     try {
-      const signInResponse = await axios.post('https://tns-security-api.thenakedscientists.co.za/api/Authentication/sign-in', {
+      const signInResponse = await axios.post('https://tns-security-api-uat.thenakedscientists.co.za/api/Authentication/sign-in', {
         username,
         password,
       });
@@ -46,7 +46,7 @@ const LoginPage = () => {
       const { userId } = signInResponse.data.data[0];
       logEvent('login_attempt', userId);
 
-      const userClaimsResponse = await axios.post('https://tns-security-api.thenakedscientists.co.za/api/Security/get-user-claims', {
+      const userClaimsResponse = await axios.post('https://tns-security-api-uat.thenakedscientists.co.za/api/Security/get-user-claims', {
         userId,
       });
 
@@ -57,7 +57,7 @@ const LoginPage = () => {
       }
 
       const userClaims = userClaimsResponse.data.data;
-      const hasAccess = userClaims.some(claim => claim.Role === 'MerchantTeller');
+      const hasAccess = userClaims.some(claim => claim.Role === 'Finance' || claim.Role === 'Admin');
 
       if (hasAccess) {
         auth.setPassword(password);
